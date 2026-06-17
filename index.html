@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Cuidado de la Voz — Universidad de los Andes</title>
-    <meta name="description" content="Guía interactiva para el cuidado e higiene de la voz. Ejercicios, recomendaciones y temporizador integrado. Universidad de los Andes.">
+    <meta name="description" content="Guía interactiva para el cuidado e higiene de la voz para profesores y personal académico. Ejercicios, recomendaciones y temporizador integrado. Universidad de los Andes.">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,7 +18,7 @@
             --white:  #ffffff;
             --gray-bg: #f7f7f5;
             --gray-mid: #eeeeea;
-            --gray-text: #555555;
+            --gray-text: #444444;
             --radius: 14px;
             --radius-sm: 8px;
             --shadow: 0 4px 20px rgba(0,0,0,0.08);
@@ -35,6 +35,18 @@
             color: var(--black);
             line-height: 1.65;
             -webkit-font-smoothing: antialiased;
+        }
+
+        /* ── SCROLL PROGRESS BAR ────────────────── */
+        #scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--yellow);
+            z-index: 200;
+            transition: width 0.1s linear;
         }
 
         /* ── NAVBAR ────────────────────────────── */
@@ -87,9 +99,11 @@
             border-radius: 6px;
             transition: var(--transition);
         }
-        .navbar-nav a:hover {
+        .navbar-nav a:hover,
+        .navbar-nav a:focus-visible {
             background: rgba(242,235,11,0.15);
             color: var(--yellow);
+            outline: none;
         }
         @media (max-width: 640px) { .navbar-nav { display: none; } }
 
@@ -140,9 +154,10 @@
             font-size: 1.05rem;
             color: rgba(255,255,255,0.65);
             font-style: italic;
-            max-width: 560px;
+            max-width: 600px;
             margin: 0 auto 40px;
             animation: fadeDown 0.6s ease 0.2s both;
+            line-height: 1.6;
         }
         .hero-img-wrap {
             position: relative;
@@ -166,7 +181,7 @@
             border-radius: 0 0 18px 18px;
         }
 
-        /* ── PROGRESS BAR / NAV SECUNDARIA ─────── */
+        /* ── SECTION NAV (scrollspy) ─────────── */
         .section-nav {
             background: var(--gray-bg);
             border-bottom: 2px solid var(--gray-mid);
@@ -191,11 +206,125 @@
             white-space: nowrap;
             transition: var(--transition);
         }
-        .section-nav a:hover {
+        .section-nav a:hover,
+        .section-nav a:focus-visible {
+            color: var(--black);
+            border-bottom-color: var(--yellow);
+            outline: none;
+        }
+        .section-nav a.active {
             color: var(--black);
             border-bottom-color: var(--yellow);
         }
         .section-nav a .nav-emoji { font-size: 1rem; }
+
+        /* ── INTRO SECTION ──────────────────── */
+        .intro-section {
+            background: var(--black);
+            color: var(--white);
+            padding: 64px 24px;
+        }
+        .intro-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .intro-section .section-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--yellow);
+            margin-bottom: 12px;
+            display: block;
+        }
+        .intro-section h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 40px;
+        }
+        .intro-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+        @media (max-width: 860px) { .intro-cards { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .intro-cards { grid-template-columns: 1fr; } }
+
+        .intro-card {
+            background: rgba(255,255,255,0.06);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            border-radius: var(--radius);
+            padding: 28px 20px;
+            transition: var(--transition);
+        }
+        .intro-card:hover {
+            background: rgba(242,235,11,0.08);
+            border-color: var(--yellow);
+            transform: translateY(-4px);
+        }
+        .intro-card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 14px;
+            display: block;
+        }
+        .intro-card h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+            color: var(--white);
+        }
+        .intro-card p {
+            font-size: 0.85rem;
+            color: rgba(255,255,255,0.6);
+            line-height: 1.5;
+        }
+
+        /* ── QUICK INDICATORS ───────────────── */
+        .quick-indicators {
+            background: var(--yellow);
+            padding: 28px 24px;
+        }
+        .quick-indicators-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .qi-label {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: rgba(0,0,0,0.5);
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+        .qi-card {
+            background: rgba(0,0,0,0.08);
+            border-radius: 100px;
+            padding: 8px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--black);
+            transition: var(--transition);
+        }
+        .qi-card:hover {
+            background: rgba(0,0,0,0.15);
+            transform: scale(1.03);
+        }
+        .qi-card span { font-size: 1.1rem; }
 
         /* ── MAIN LAYOUT ────────────────────────── */
         .main-content {
@@ -271,6 +400,10 @@
             transition: var(--transition);
         }
         .accordion-btn:hover { background: #fffde8; }
+        .accordion-btn:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: -3px;
+        }
         .accordion-btn.open { background: var(--black); color: var(--white); }
         .accordion-num {
             width: 28px; height: 28px;
@@ -282,10 +415,6 @@
             font-weight: 800;
             display: flex; align-items: center; justify-content: center;
             flex-shrink: 0;
-        }
-        .accordion-btn.open .accordion-num {
-            background: var(--yellow);
-            color: var(--black);
         }
         .accordion-label {
             font-family: 'Montserrat', sans-serif;
@@ -304,10 +433,10 @@
         }
         .accordion-body {
             display: none;
-            padding: 0 20px 20px 62px;
+            padding: 16px 20px 20px 62px;
             font-size: 0.93rem;
             color: #333;
-            line-height: 1.6;
+            line-height: 1.65;
             background: var(--white);
             border-top: 1px solid var(--gray-mid);
         }
@@ -380,6 +509,10 @@
             color: var(--white);
             border-color: var(--black);
         }
+        .ex-tab:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 2px;
+        }
         .ex-panel { display: none; }
         .ex-panel.active { display: block; }
 
@@ -409,6 +542,7 @@
             flex-shrink: 0;
             margin-top: 1px;
         }
+        .ex-content { flex: 1; min-width: 0; }
         .ex-content strong {
             font-family: 'Montserrat', sans-serif;
             font-size: 0.9rem;
@@ -417,6 +551,9 @@
             margin-bottom: 3px;
         }
         .ex-content p { font-size: 0.88rem; color: #444; }
+        @media (max-width: 480px) {
+            .exercise-list-items li { flex-wrap: wrap; }
+        }
         .sound-chip {
             display: inline-block;
             background: var(--black);
@@ -525,6 +662,7 @@
             flex-shrink: 0;
         }
         .btn-timer:hover { filter: brightness(0.9); transform: scale(0.97); }
+        .btn-timer:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
         .btn-timer.paused { background: #fff; color: var(--black); }
         .btn-timer.done { background: #22c55e; color: var(--white); }
 
@@ -545,10 +683,18 @@
             cursor: pointer;
             transition: var(--transition);
             position: relative;
+            text-align: left;
+            width: 100%;
+            color: var(--white);
+            font-family: 'Inter', sans-serif;
         }
         .neck-card:hover {
             background: rgba(242,235,11,0.08);
             border-color: var(--yellow);
+        }
+        .neck-card:focus-visible {
+            outline: 3px solid var(--yellow);
+            outline-offset: 2px;
         }
         .neck-card.active {
             background: var(--yellow);
@@ -577,11 +723,172 @@
             font-size: 0.78rem;
             color: rgba(255,255,255,0.55);
             line-height: 1.4;
+            margin-bottom: 10px;
         }
-        .neck-card-icon {
-            font-size: 1.5rem;
-            margin-bottom: 8px;
+
+        /* SVG Neck Diagrams */
+        .neck-diagram {
+            width: 100%;
+            max-width: 80px;
+            height: 64px;
+            margin-top: 8px;
             display: block;
+        }
+        .neck-diagram .head { fill: none; stroke: currentColor; stroke-width: 2.5; opacity: 0.7; }
+        .neck-diagram .neck-line { stroke: currentColor; stroke-width: 2; opacity: 0.5; }
+        .neck-diagram .arrow { fill: none; stroke: #f2eb0b; stroke-width: 2; stroke-linecap: round; marker-end: url(#arrowhead); }
+        .neck-card.active .neck-diagram .arrow { stroke: #000; }
+        .neck-diagram .body { fill: none; stroke: currentColor; stroke-width: 2; opacity: 0.35; }
+
+        /* ── REP COUNTER (FONACIÓN) ─────────────── */
+        .rep-counter {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .rep-dots {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .rep-dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            background: var(--gray-mid);
+            border: 2px solid #ccc;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+            flex-shrink: 0;
+        }
+        .rep-dot.filled {
+            background: var(--yellow);
+            border-color: #c8c205;
+            transform: scale(1.2);
+        }
+        .rep-dot.all-done {
+            background: #22c55e;
+            border-color: #16a34a;
+        }
+        .rep-btn {
+            background: var(--black);
+            color: var(--white);
+            border: 2.5px solid var(--yellow);
+            border-radius: 100px;
+            padding: 8px 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            min-height: 44px;
+        }
+        .rep-btn:hover { background: var(--yellow); color: var(--black); transform: scale(1.03); }
+        .rep-btn:active { transform: scale(0.96); }
+        .rep-btn.done {
+            background: #22c55e;
+            border-color: #22c55e;
+            color: var(--white);
+            cursor: default;
+        }
+        .rep-btn.done:hover { background: #22c55e; color: var(--white); transform: none; }
+        .rep-count {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: var(--yellow);
+            transition: color var(--transition);
+        }
+        .rep-btn.done .rep-count { color: var(--white); }
+        .rep-btn:hover .rep-count { color: var(--black); }
+        .rep-label {
+            font-size: 0.72rem;
+            opacity: 0.55;
+            font-weight: 600;
+        }
+        .rep-reset-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--gray-text);
+            padding: 4px 7px;
+            border-radius: 4px;
+            line-height: 1;
+            transition: color 0.2s ease, transform 0.35s ease;
+            min-height: 36px;
+            min-width: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .rep-reset-btn:hover { color: var(--black); transform: rotate(-180deg); }
+        .rep-reset-btn:focus-visible { outline: 2px solid var(--yellow); }
+
+        /* ── MINI TIMER (HOMBROS) ───────────────── */
+        .mini-timer {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #e9e9e5;
+            border-radius: var(--radius-sm);
+            flex-wrap: wrap;
+        }
+        .mini-timer-display {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 900;
+            min-width: 42px;
+            text-align: center;
+            color: var(--black);
+            flex-shrink: 0;
+        }
+        .mini-timer-bar-wrap {
+            flex: 1;
+            min-width: 50px;
+            height: 7px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .mini-timer-bar {
+            height: 100%;
+            background: var(--yellow);
+            border-radius: 4px;
+            width: 100%;
+            transition: width 0.9s linear;
+        }
+        .mini-timer-bar.done { background: #22c55e; }
+        .mini-timer-btn {
+            background: var(--black);
+            color: var(--white);
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 7px 15px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+            min-height: 36px;
+        }
+        .mini-timer-btn:hover { opacity: 0.8; }
+        .mini-timer-btn.running { background: #444; }
+        .mini-timer-btn.done { background: #22c55e; cursor: default; }
+        .mini-timer-btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+        @media (max-width: 400px) {
+            .mini-timer { padding: 8px 10px; gap: 7px; }
+            .mini-timer-display { font-size: 1.2rem; min-width: 34px; }
         }
 
         /* ── REMEDIES ────────────────────────────── */
@@ -662,7 +969,7 @@
             font-weight: 900;
             line-height: 1.2;
         }
-        .classroom-text h3 span { 
+        .classroom-text h3 span {
             display: inline-block;
             background: var(--yellow);
             padding: 0 4px;
@@ -680,9 +987,72 @@
             display: block;
         }
 
+        /* ── CLOSING BLOCK ───────────────────────── */
+        .closing-block {
+            background: var(--black);
+            color: var(--white);
+            padding: 72px 24px;
+            text-align: center;
+        }
+        .closing-inner {
+            max-width: 760px;
+            margin: 0 auto;
+        }
+        .closing-block .closing-tag {
+            display: inline-block;
+            background: var(--yellow);
+            color: var(--black);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 5px 16px;
+            border-radius: 100px;
+            margin-bottom: 24px;
+        }
+        .closing-block h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        .closing-block h2 span { color: var(--yellow); }
+        .closing-block p {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            line-height: 1.7;
+            max-width: 640px;
+            margin: 0 auto;
+        }
+        .closing-divider {
+            width: 48px;
+            height: 3px;
+            background: var(--yellow);
+            margin: 28px auto;
+            border-radius: 2px;
+        }
+        .closing-logo {
+            margin-top: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+            flex-wrap: wrap;
+        }
+        .closing-logo img {
+            height: 38px;
+            opacity: 0.9;
+        }
+        .logo-uniandes {
+            opacity: 0.7;
+            filter: brightness(0) invert(1);
+        }
+
         /* ── FOOTER ──────────────────────────────── */
         footer {
-            background: var(--black);
+            background: #111;
             color: rgba(255,255,255,0.5);
             text-align: center;
             padding: 32px 24px;
@@ -702,17 +1072,20 @@
 
         /* ── PRINT ───────────────────────────────── */
         @media print {
-            .navbar, .section-nav { display: none !important; }
+            .navbar, .section-nav, #scroll-progress, .quick-indicators { display: none !important; }
             .content-block { opacity: 1 !important; transform: none !important; }
         }
     </style>
 </head>
 <body>
 
+<!-- ── Scroll Progress Bar ── -->
+<div id="scroll-progress" role="progressbar" aria-label="Progreso de lectura" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+
 <!-- ════════════ NAVBAR ════════════ -->
-<nav class="navbar">
+<nav class="navbar" aria-label="Navegación principal">
     <div class="navbar-logo">
-        <img src="imagenes/Logo-Universidad-de-los-Andes.png" alt="Logo Uniandes">
+        <img src="imagenes/logouniandesblanco.png" alt="Logo Universidad de los Andes">
     </div>
     <ul class="navbar-nav">
         <li><a href="#recomendaciones">📋 Antes de clase</a></li>
@@ -725,277 +1098,360 @@
 </nav>
 
 <!-- ════════════ HERO ════════════ -->
-<section class="hero">
+<section class="hero" aria-labelledby="hero-title">
     <span class="hero-tag">🎤 Guía Interactiva de Salud Vocal</span>
-    <h1>Cuida tu <span>voz</span>,<br>cuida tu clase.</h1>
-    <p class="hero-quote">"Una voz que está fría no tiene la misma flexibilidad para la demanda vocal rutinaria."</p>
+    <h1 id="hero-title">Tu voz también<br>deja <span>huella</span></h1>
+    <p class="hero-quote">La voz es el canal fundamental para la transmisión del conocimiento y el diálogo académico. Cuidarla es preservar nuestra principal herramienta de enseñanza en la Universidad de los Andes.</p>
     <div class="hero-img-wrap">
-        <img src="imagenes/persona hablando.jpg" alt="Persona hablando en clase">
+        <img src="imagenes/hero-docente.png" alt="Docente universitario impartiendo clase frente a sus estudiantes en un salón moderno">
         <div class="hero-img-overlay"></div>
     </div>
 </section>
 
 <!-- ════════════ SECTION NAV ════════════ -->
-<nav class="section-nav">
-    <a href="#recomendaciones"><span class="nav-emoji">📋</span> Antes de clase</a>
-    <a href="#indicaciones"><span class="nav-emoji">🧘</span> Indicaciones</a>
-    <a href="#ejercicios"><span class="nav-emoji">🎙️</span> Ejercicios</a>
-    <a href="#cuello"><span class="nav-emoji">🔄</span> Cuello</a>
-    <a href="#hombros"><span class="nav-emoji">💪</span> Hombros</a>
-    <a href="#cuidados"><span class="nav-emoji">💊</span> Cuidados</a>
+<nav class="section-nav" aria-label="Navegación por secciones">
+    <a href="#introduccion" data-section="introduccion"><span class="nav-emoji">💡</span> Introducción</a>
+    <a href="#recomendaciones" data-section="recomendaciones"><span class="nav-emoji">📋</span> Antes de clase</a>
+    <a href="#indicaciones" data-section="indicaciones"><span class="nav-emoji">🧘</span> Indicaciones</a>
+    <a href="#ejercicios" data-section="ejercicios"><span class="nav-emoji">🎙️</span> Fonación</a>
+    <a href="#cuello" data-section="cuello"><span class="nav-emoji">🔄</span> Cuello</a>
+    <a href="#hombros" data-section="hombros"><span class="nav-emoji">💪</span> Hombros</a>
+    <a href="#cuidados" data-section="cuidados"><span class="nav-emoji">💊</span> Cuidados</a>
 </nav>
+
+<!-- ════════════ INTRO SECTION ════════════ -->
+<section id="introduccion" class="intro-section" aria-labelledby="intro-title">
+    <div class="intro-inner">
+        <span class="section-label">Salud vocal y bienestar</span>
+        <h2 id="intro-title">¿Por qué cuidar la voz?</h2>
+        <div class="intro-cards">
+            <div class="intro-card">
+                <span class="intro-card-icon" aria-hidden="true">🎤</span>
+                <h3>Herramienta de trabajo</h3>
+                <p>La voz es el instrumento principal de quien enseña. Sin ella, la transmisión del conocimiento y la conexión con los estudiantes se ven comprometidas.</p>
+            </div>
+            <div class="intro-card">
+                <span class="intro-card-icon" aria-hidden="true">⚡</span>
+                <h3>Desgaste progresivo</h3>
+                <p>El uso sostenido de la voz durante jornadas prolongadas genera tensión en las cuerdas vocales y puede derivar en fatiga, disfonía o lesiones crónicas.</p>
+            </div>
+            <div class="intro-card">
+                <span class="intro-card-icon" aria-hidden="true">🛡️</span>
+                <h3>La prevención es clave</h3>
+                <p>Incorporar hábitos de higiene vocal reduce significativamente el riesgo de afecciones. Una rutina preventiva protege la salud y la calidad de la enseñanza.</p>
+            </div>
+            <div class="intro-card">
+                <span class="intro-card-icon" aria-hidden="true">💧</span>
+                <h3>Calentamiento e hidratación</h3>
+                <p>Calentar la voz antes de cada jornada y mantenerse bien hidratado son los dos pilares más simples y eficaces para preservar la salud vocal a largo plazo.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ════════════ QUICK INDICATORS ════════════ -->
+<div class="quick-indicators" role="region" aria-label="Indicadores rápidos de higiene vocal">
+    <div class="quick-indicators-inner">
+        <span class="qi-label">Prácticas esenciales</span>
+        <div class="qi-card"><span aria-hidden="true">💧</span> Hidratación frecuente</div>
+        <div class="qi-card"><span aria-hidden="true">🎙️</span> Calentamiento vocal</div>
+        <div class="qi-card"><span aria-hidden="true">🧘</span> Control postural</div>
+        <div class="qi-card"><span aria-hidden="true">⏸️</span> Pausas activas</div>
+        <div class="qi-card"><span aria-hidden="true">🔇</span> Evite el ruido ambiental</div>
+    </div>
+</div>
 
 <!-- ════════════ MAIN ════════════ -->
 <main class="main-content">
 
     <!-- ─── SECCIÓN 1: RECOMENDACIONES ─── -->
-    <section id="recomendaciones" class="content-block">
+    <section id="recomendaciones" class="content-block" aria-labelledby="recomendaciones-title">
         <div class="section-header">
-            <div class="section-icon">📋</div>
+            <div class="section-icon" aria-hidden="true">📋</div>
             <div class="section-header-text">
-                <h2>Antes de iniciar las clases</h2>
-                <p>9 recomendaciones clave para preparar tu voz. Haz clic en cada una para ver el detalle.</p>
+                <h2 id="recomendaciones-title">Antes de iniciar las clases</h2>
+                <p>9 recomendaciones clave para preparar la voz. Haga clic en cada una para ver el detalle.</p>
             </div>
         </div>
 
         <!-- Accordion -->
         <div class="accordion-list">
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc1">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc1" aria-expanded="false" aria-controls="acc1-body">
                     <span class="accordion-num">1</span>
                     <span class="accordion-label">💧 Hidratación antes de empezar</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Hidratar con <strong>agua al clima</strong> media hora antes del inicio de las clases y cada 15 minutos durante la divulgación de la información. La hidratación mantiene las cuerdas vocales lubricadas y reduce la fricción.
+                <div class="accordion-body" id="acc1-body" role="region" aria-labelledby="acc1">
+                    Hidratarse con <strong>agua al clima</strong> media hora antes del inicio de las clases y cada 15 minutos durante la actividad académica. La hidratación mantiene las cuerdas vocales lubricadas y reduce la fricción al hablar.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc2" aria-expanded="false" aria-controls="acc2-body">
                     <span class="accordion-num">2</span>
                     <span class="accordion-label">🔥 Calentamiento vocal</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Caliente la voz <strong>antes de comenzar su jornada vocal habitual</strong>. Un calentamiento adecuado prepara los músculos laríngeos y reduce el riesgo de fatiga vocal. Dedica al menos 5 minutos a los ejercicios de esta guía.
+                <div class="accordion-body" id="acc2-body" role="region" aria-labelledby="acc2">
+                    Caliente la voz <strong>antes de comenzar su jornada vocal habitual</strong>. Un calentamiento adecuado prepara los músculos laríngeos y reduce el riesgo de fatiga vocal. Destine al menos 5 minutos a los ejercicios de esta guía.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc3" aria-expanded="false" aria-controls="acc3-body">
                     <span class="accordion-num">3</span>
                     <span class="accordion-label">🌬️ Ventilación del aula</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Previo al ingreso al aula, <strong>abra la puerta del salón</strong> y permita su ventilación. El aire seco y poco circulado puede resecar las mucosas respiratorias y afectar la voz.
+                <div class="accordion-body" id="acc3-body" role="region" aria-labelledby="acc3">
+                    Previo al ingreso al aula, <strong>abra la puerta del salón</strong> y permita su ventilación adecuada. El aire seco y poco circulado puede resecar las mucosas respiratorias y afectar la calidad de la voz.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc4" aria-expanded="false" aria-controls="acc4-body">
                     <span class="accordion-num">4</span>
                     <span class="accordion-label">📍 Ubicación estratégica</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
+                <div class="accordion-body" id="acc4-body" role="region" aria-labelledby="acc4">
                     De acuerdo al número de asistentes, analice la <strong>mejor posición en el aula</strong> para transmitir el conocimiento sin necesidad de forzar la voz. El eje central del salón suele ser el punto de mayor proyección vocal.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc5" aria-expanded="false" aria-controls="acc5-body">
                     <span class="accordion-num">5</span>
                     <span class="accordion-label">🔇 Control acústico del entorno</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Controlar voces o sonidos externos que impliquen <strong>incrementar la intensidad de la voz</strong> innecesariamente. El ruido ambiental es uno de los principales causantes de abuso vocal en docentes.
+                <div class="accordion-body" id="acc5-body" role="region" aria-labelledby="acc5">
+                    Controle voces o sonidos externos que impliquen <strong>incrementar la intensidad de la voz</strong> innecesariamente. El ruido ambiental es uno de los principales causantes de abuso vocal en quienes imparten clases.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc6" aria-expanded="false" aria-controls="acc6-body">
                     <span class="accordion-num">6</span>
                     <span class="accordion-label">🧍 Postura corporal adecuada</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Controlar la postura corporal, permitiendo una <strong>ingesta de aire adecuada</strong>. Mantenga los hombros relajados, la espalda erguida y la cabeza alineada con la columna para optimizar el flujo de aire.
+                <div class="accordion-body" id="acc6-body" role="region" aria-labelledby="acc6">
+                    Controle la postura corporal, permitiendo una <strong>ingesta de aire adecuada</strong>. Mantenga los hombros relajados, la espalda erguida y la cabeza alineada con la columna para optimizar el flujo de aire y la proyección vocal.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc7" aria-expanded="false" aria-controls="acc7-body">
                     <span class="accordion-num">7</span>
                     <span class="accordion-label">🤝 Participación y pausas</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    En lo posible cuente con la <strong>participación de los alumnos</strong> y propicie periodos de pausa para la voz. Las pausas activas de 2-3 minutos protegen las cuerdas vocales durante sesiones largas.
+                <div class="accordion-body" id="acc7-body" role="region" aria-labelledby="acc7">
+                    En lo posible, cuente con la <strong>participación activa de los estudiantes</strong> y propicie periodos de pausa para la voz. Las pausas activas de 2 a 3 minutos protegen las cuerdas vocales durante sesiones largas.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc8" aria-expanded="false" aria-controls="acc8-body">
                     <span class="accordion-num">8</span>
                     <span class="accordion-label">🔊 Soporte tecnológico</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Apoyo en <strong>herramientas tecnológicas de amplificación</strong> si es necesario. Micrófonos y sistemas de sonido reducen drásticamente el esfuerzo vocal en auditorios o salones grandes.
+                <div class="accordion-body" id="acc8-body" role="region" aria-labelledby="acc8">
+                    Apóyese en <strong>herramientas tecnológicas de amplificación</strong> cuando sea necesario. Micrófonos y sistemas de sonido reducen drásticamente el esfuerzo vocal en auditorios o salones de gran capacidad.
                 </div>
             </div>
 
             <div class="accordion-item">
-                <button class="accordion-btn" onclick="toggleAccordion(this)">
+                <button class="accordion-btn" onclick="toggleAccordion(this)" id="acc9" aria-expanded="false" aria-controls="acc9-body">
                     <span class="accordion-num">9</span>
                     <span class="accordion-label">💧 Hidratación durante la clase</span>
-                    <span class="accordion-chevron">▾</span>
+                    <span class="accordion-chevron" aria-hidden="true">▾</span>
                 </button>
-                <div class="accordion-body">
-                    Durante la clase tome <strong>pequeños sorbos de agua al clima</strong> de forma constante. Evite bebidas frías, gaseosas o con cafeína que pueden deshidratar o irritar la mucosa.
+                <div class="accordion-body" id="acc9-body" role="region" aria-labelledby="acc9">
+                    Durante la clase tome <strong>pequeños sorbos de agua al clima</strong> de forma constante. Evite bebidas frías, gaseosas o con cafeína, pues pueden deshidratar o irritar la mucosa vocal.
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ─── CLASSROOM IMAGE BANNER ─── -->
-    <div class="classroom-section">
+    <div class="classroom-section" role="complementary" aria-label="El profesor y su voz">
         <div class="classroom-text">
-            <h3>El docente<br><span>es su voz.</span></h3>
-            <p>Una herramienta que usas cada día, pero que pocas veces cuidas. Con los ejercicios correctos, puedes extender su vida útil y enseñar con plena energía.</p>
+            <h3>El profesor<br><span>es su voz.</span></h3>
+            <p>Una herramienta que utiliza cada día, pero que pocas veces recibe el cuidado que merece. Con los ejercicios correctos, es posible extender su vida útil y enseñar con plena energía.</p>
         </div>
         <div class="classroom-img">
-            <img src="imagenes/profesor-hablando-con-los-estudiantes-en-clase.webp" alt="Profesor hablando con estudiantes en clase">
+            <img src="imagenes/profesor-hablando-con-los-estudiantes-en-clase.webp" alt="Profesor universitario hablando con sus estudiantes durante una clase">
         </div>
     </div>
 
     <!-- ─── SECCIÓN 2: INDICACIONES ─── -->
-    <section id="indicaciones" class="content-block">
+    <section id="indicaciones" class="content-block" aria-labelledby="indicaciones-title">
         <div class="section-header">
-            <div class="section-icon">🧘</div>
+            <div class="section-icon" aria-hidden="true">🧘</div>
             <div class="section-header-text">
-                <h2>Indicaciones Iniciales</h2>
-                <p>Prepara tu cuerpo antes del calentamiento vocal. Estos 6 puntos son la base.</p>
+                <h2 id="indicaciones-title">Indicaciones Iniciales</h2>
+                <p>Prepare su cuerpo antes del calentamiento vocal. Estos 6 puntos son la base esencial.</p>
             </div>
         </div>
 
         <div class="cards-grid">
             <div class="ind-card">
-                <span class="ind-card-emoji">🏛️</span>
+                <span class="ind-card-emoji" aria-hidden="true">🏛️</span>
                 <h3>Postura adecuada</h3>
-                <p>Brazos ubicados lateralmente, espalda recta y alineada.</p>
+                <p>Ubique los brazos lateralmente, mantenga la espalda recta y alineada con la columna.</p>
             </div>
             <div class="ind-card">
-                <span class="ind-card-emoji">😌</span>
-                <h3>Mantén tranquilidad</h3>
-                <p>Evita tensión muscular en cuello y espalda. Relaja hombros.</p>
+                <span class="ind-card-emoji" aria-hidden="true">😌</span>
+                <h3>Tranquilidad muscular</h3>
+                <p>Evite la tensión muscular en cuello y espalda. Relaje los hombros antes de comenzar.</p>
             </div>
             <div class="ind-card">
-                <span class="ind-card-emoji">👃</span>
+                <span class="ind-card-emoji" aria-hidden="true">👃</span>
                 <h3>Toma de aire</h3>
-                <p>Revisión de la toma de aire equilibrada por cada fosa nasal.</p>
+                <p>Realice la revisión de la toma de aire de forma equilibrada por cada fosa nasal.</p>
             </div>
             <div class="ind-card">
-                <span class="ind-card-emoji">🚫</span>
+                <span class="ind-card-emoji" aria-hidden="true">🚫</span>
                 <h3>Control de hombros</h3>
-                <p>Evita el movimiento de hombros durante la toma de aire.</p>
+                <p>Evite el movimiento de hombros durante la toma de aire para no generar tensión adicional.</p>
             </div>
             <div class="ind-card">
-                <span class="ind-card-emoji">🫁</span>
+                <span class="ind-card-emoji" aria-hidden="true">🫁</span>
                 <h3>Conciencia abdominal</h3>
-                <p>Deposita aire en el abdomen: es la catapulta del aire para las cuerdas vocales.</p>
+                <p>Deposite el aire en el abdomen: es la catapulta del aire hacia las cuerdas vocales.</p>
             </div>
             <div class="ind-card">
-                <span class="ind-card-emoji">⛔</span>
-                <h3>Evita aire residual</h3>
-                <p>No uses el aire residual en la fonación para evitar la fatiga vocal.</p>
+                <span class="ind-card-emoji" aria-hidden="true">⛔</span>
+                <h3>Evite el aire residual</h3>
+                <p>No utilice el aire residual en la fonación para evitar la fatiga vocal prematura.</p>
             </div>
         </div>
     </section>
 
     <!-- ─── SECCIÓN 3: EJERCICIOS ─── -->
-    <section id="ejercicios" class="content-block">
+    <section id="ejercicios" class="content-block" aria-labelledby="ejercicios-title">
         <div class="section-header">
-            <div class="section-icon">🎙️</div>
+            <div class="section-icon" aria-hidden="true">🎙️</div>
             <div class="section-header-text">
-                <h2>Ejercicios de Fonación</h2>
-                <p>Selecciona la categoría y practica cada ejercicio en orden para un calentamiento completo.</p>
+                <h2 id="ejercicios-title">Ejercicios de Fonación</h2>
+                <p>Seleccione la categoría y practique cada ejercicio en orden para un calentamiento completo.</p>
             </div>
         </div>
 
-        <div class="exercise-tabs">
-            <button class="ex-tab active" onclick="switchTab('tono', this)">💪 Tono Muscular</button>
-            <button class="ex-tab" onclick="switchTab('fonacion', this)">🎵 Fonación</button>
+        <div class="exercise-tabs" role="tablist" aria-label="Categorías de ejercicios">
+            <button class="ex-tab active" onclick="switchTab('tono', this)" role="tab" aria-selected="true" aria-controls="panel-tono" id="tab-tono">💪 Tono Muscular</button>
+            <button class="ex-tab" onclick="switchTab('fonacion', this)" role="tab" aria-selected="false" aria-controls="panel-fonacion" id="tab-fonacion">🎵 Fonación</button>
         </div>
 
         <!-- Panel: Tono Muscular -->
-        <div class="ex-panel active" id="panel-tono">
-            <p style="margin-bottom: 18px; font-size: 0.9rem; color: var(--gray-text);">Relajación y preparación de órganos fonoarticuladores:</p>
+        <div class="ex-panel active" id="panel-tono" role="tabpanel" aria-labelledby="tab-tono">
+            <p style="margin-bottom: 18px; font-size: 0.9rem; color: var(--gray-text);">Relajación y preparación de órganos fonoarticuladores. Marque cada repetición completada:</p>
             <ul class="exercise-list-items">
                 <li>
-                    <span class="ex-num">1</span>
+                    <span class="ex-num" aria-hidden="true">1</span>
                     <div class="ex-content">
                         <strong>💋 Besos al aire</strong>
-                        <p>Envío de besos al aire de manera activa y repetida. Activa labios y mejillas.</p>
+                        <p>Envíe besos al aire de manera activa y repetida. Activa labios y mejillas.</p>
+                        <div class="rep-counter" data-target="5">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar repetición"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 5</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
                 <li>
-                    <span class="ex-num">2</span>
+                    <span class="ex-num" aria-hidden="true">2</span>
                     <div class="ex-content">
                         <strong>👄 Apertura mandibular</strong>
-                        <p>Abrir y cerrar la boca de forma exagerada con la lengua ubicada y apoyada en la base.</p>
+                        <p>Abra y cierre la boca de forma exagerada con la lengua apoyada en la base del paladar.</p>
+                        <div class="rep-counter" data-target="5">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar repetición"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 5</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
                 <li>
-                    <span class="ex-num">3</span>
+                    <span class="ex-num" aria-hidden="true">3</span>
                     <div class="ex-content">
                         <strong>😬 Trinar labios</strong>
-                        <p>Trinar labios de forma continua imitando un motor: <span class="sound-chip">brrrrrrrr</span></p>
+                        <p>Trine los labios de forma continua imitando un motor: <span class="sound-chip">brrrrrrrr</span></p>
+                        <div class="rep-counter" data-target="5">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar repetición"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 5</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
                 <li>
-                    <span class="ex-num">4</span>
+                    <span class="ex-num" aria-hidden="true">4</span>
                     <div class="ex-content">
                         <strong>🔤 Vocales exageradas</strong>
-                        <p>Articulaciones marcadas de las vocales: <span class="sound-chip">i – o – u</span></p>
+                        <p>Realice articulaciones marcadas de las vocales: <span class="sound-chip">i – o – u</span></p>
+                        <div class="rep-counter" data-target="5">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar repetición"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 5</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
                 <li>
-                    <span class="ex-num">5</span>
+                    <span class="ex-num" aria-hidden="true">5</span>
                     <div class="ex-content">
                         <strong>🫧 Flexibilidad labial</strong>
-                        <p>Soplar para inflar un globo, bostezar ampliamente, silbar sutilmente o masticar la letra <span class="sound-chip">m</span> de forma exagerada.</p>
+                        <p>Sople para inflar un globo, bostece ampliamente, silbe sutilmente o mastique la letra <span class="sound-chip">m</span> de forma exagerada.</p>
+                        <div class="rep-counter" data-target="5">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar repetición"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 5</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
             </ul>
         </div>
 
         <!-- Panel: Fonación -->
-        <div class="ex-panel" id="panel-fonacion">
-            <p style="margin-bottom: 18px; font-size: 0.9rem; color: var(--gray-text);">Activación del diafragma y calentamiento laríngeo:</p>
+        <div class="ex-panel" id="panel-fonacion" role="tabpanel" aria-labelledby="tab-fonacion">
+            <p style="margin-bottom: 18px; font-size: 0.9rem; color: var(--gray-text);">Activación del diafragma y calentamiento laríngeo. Marque cada serie completada:</p>
             <ul class="exercise-list-items">
                 <li>
-                    <span class="ex-num">1</span>
+                    <span class="ex-num" aria-hidden="true">1</span>
                     <div class="ex-content">
                         <strong>🎵 Resonancia con 'M'</strong>
-                        <p>Emitir continuamente <span class="sound-chip">mmmmmmmmmm</span> y añadir una vocal ligada: <span class="sound-chip">mmmmmeeee</span> <span class="sound-chip">mmmmmiiii</span> <span class="sound-chip">mmmmmoooo</span> <span class="sound-chip">mmmmmuuuu</span> (trabajo del diafragma).</p>
+                        <p>Emita continuamente <span class="sound-chip">mmmmmmmmmm</span> y añada una vocal ligada: <span class="sound-chip">mmmmmeeee</span> <span class="sound-chip">mmmmmiiii</span> <span class="sound-chip">mmmmmoooo</span> <span class="sound-chip">mmmmmuuuu</span> (trabajo del diafragma).</p>
+                        <div class="rep-counter" data-target="4">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar serie"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 4 vocales</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
                 <li>
-                    <span class="ex-num">2</span>
+                    <span class="ex-num" aria-hidden="true">2</span>
                     <div class="ex-content">
                         <strong>🌀 Trino de lengua con 'R'</strong>
-                        <p>Sustituye la "m" por la "r" para trabajar músculos laríngeos. Trinar lengua en <span class="sound-chip">rrrrrrrrrrrr</span> y enlazar con vocales: <span class="sound-chip">Rrrrre</span> <span class="sound-chip">rrrrri</span> <span class="sound-chip">rrrrro</span> <span class="sound-chip">rrrrru</span>.</p>
+                        <p>Sustituya la "m" por la "r" para trabajar los músculos laríngeos. Trine la lengua en <span class="sound-chip">rrrrrrrrrrrr</span> y enlace con vocales: <span class="sound-chip">Rrrrrre</span> <span class="sound-chip">rrrrri</span> <span class="sound-chip">rrrrro</span> <span class="sound-chip">rrrrru</span>.</p>
+                        <div class="rep-counter" data-target="4">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar serie"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 4 vocales</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
                 <li>
-                    <span class="ex-num">3</span>
+                    <span class="ex-num" aria-hidden="true">3</span>
                     <div class="ex-content">
                         <strong>⚡ Articulación ágil</strong>
-                        <p>Pronunciar de manera rítmica, continua y ágil la secuencia: <span class="sound-chip">Taka, taka, taka, taka...</span></p>
+                        <p>Pronuncie de manera rítmica, continua y ágil la secuencia: <span class="sound-chip">Taka, taka, taka, taka...</span></p>
+                        <div class="rep-counter" data-target="5">
+                            <div class="rep-dots"><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span><span class="rep-dot"></span></div>
+                            <button class="rep-btn" onclick="countRep(this)" aria-label="Marcar serie"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 5 series</span></button>
+                            <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                        </div>
                     </div>
                 </li>
             </ul>
@@ -1003,12 +1459,12 @@
     </section>
 
     <!-- ─── SECCIÓN 4: CUELLO ─── -->
-    <section id="cuello" class="content-block">
+    <section id="cuello" class="content-block" aria-labelledby="cuello-title">
         <div class="section-header">
-            <div class="section-icon">🔄</div>
+            <div class="section-icon" aria-hidden="true">🔄</div>
             <div class="section-header-text">
-                <h2>Ejercicios para Cuello</h2>
-                <p>Alivia la tensión cervical y muscular alrededor de la laringe. Selecciona una ficha y usa el temporizador.</p>
+                <h2 id="cuello-title">Ejercicios para Cuello</h2>
+                <p>Alivie la tensión cervical y muscular alrededor de la laringe. Seleccione una ficha y utilice el temporizador.</p>
             </div>
         </div>
 
@@ -1016,12 +1472,12 @@
             <!-- Intro + Timer -->
             <div class="neck-intro">
                 <div class="neck-intro-text">
-                    <p>Estos movimientos ayudan a aliviar la tensión cervical y muscular circundante a la laringe. Haz clic en cualquiera de las 6 fichas para activar el asistente de tiempo — <strong style="color:rgba(255,255,255,0.9)">20 segundos por estiramiento.</strong></p>
+                    <p>Estos movimientos ayudan a aliviar la tensión cervical y muscular circundante a la laringe. Seleccione cualquiera de las 6 fichas para activar el asistente de tiempo — <strong style="color:rgba(255,255,255,0.9)">20 segundos por estiramiento.</strong></p>
                 </div>
 
-                <div class="timer-widget">
+                <div class="timer-widget" role="timer" aria-live="polite" aria-atomic="true">
                     <div class="timer-ring-wrap">
-                        <svg class="timer-svg" viewBox="0 0 62 62">
+                        <svg class="timer-svg" viewBox="0 0 62 62" aria-hidden="true">
                             <circle class="timer-bg" cx="31" cy="31" r="26"/>
                             <circle class="timer-progress" id="js-ring" cx="31" cy="31" r="26"/>
                         </svg>
@@ -1029,141 +1485,235 @@
                     </div>
                     <div class="timer-meta">
                         <label id="js-ex-label">Ejercicio</label>
-                        <div class="timer-exercise-name" id="js-ex-name">Selecciona una ficha →</div>
+                        <div class="timer-exercise-name" id="js-ex-name">Seleccione una ficha →</div>
                     </div>
                     <button class="btn-timer" id="js-btn" onclick="toggleTimer()">Iniciar</button>
                 </div>
             </div>
 
+            <!-- SVG defs -->
+            <svg width="0" height="0" style="position:absolute">
+                <defs>
+                    <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#f2eb0b"/>
+                    </marker>
+                    <marker id="arrowhead-dark" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                        <path d="M0,0 L0,6 L6,3 z" fill="#000"/>
+                    </marker>
+                </defs>
+            </svg>
+
             <!-- Cards -->
             <div class="neck-grid">
-                <div class="neck-card" onclick="selectNeck(1,'Giro hacia el hombro',this)">
+
+                <button class="neck-card" onclick="selectNeck(1,'Giro hacia el hombro',this)" aria-label="Ejercicio 1: Giro hacia el hombro. Mentón al hombro con espalda derecha. Sostenga 20 segundos.">
                     <span class="neck-card-num">Ejercicio 01</span>
-                    <span class="neck-card-icon">↩️</span>
                     <h4>Giro hacia el hombro</h4>
-                    <p>Mentón al hombro con espalda derecha. Sostén 20s.</p>
-                </div>
-                <div class="neck-card" onclick="selectNeck(2,'Oreja al hombro',this)">
+                    <p>Mentón al hombro con espalda derecha. Sostenga 20 seg.</p>
+                    <svg class="neck-diagram" viewBox="0 0 80 64" aria-hidden="true">
+                        <ellipse class="head" cx="40" cy="14" rx="11" ry="13"/>
+                        <line class="neck-line" x1="40" y1="27" x2="40" y2="40" stroke="currentColor"/>
+                        <rect class="body" x="25" y="40" width="30" height="18" rx="4"/>
+                        <path class="arrow" d="M40,14 Q58,14 62,20" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)"/>
+                    </svg>
+                </button>
+
+                <button class="neck-card" onclick="selectNeck(2,'Oreja al hombro',this)" aria-label="Ejercicio 2: Oreja al hombro. Incline la cabeza lateralmente sin elevar los hombros. 20 segundos.">
                     <span class="neck-card-num">Ejercicio 02</span>
-                    <span class="neck-card-icon">↔️</span>
                     <h4>Oreja al hombro</h4>
-                    <p>Inclina la cabeza lateralmente sin elevar los hombros. 20s.</p>
-                </div>
-                <div class="neck-card" onclick="selectNeck(3,'Mentón al pecho',this)">
+                    <p>Incline la cabeza lateralmente sin elevar los hombros. 20 seg.</p>
+                    <svg class="neck-diagram" viewBox="0 0 80 64" aria-hidden="true">
+                        <ellipse class="head" cx="44" cy="16" rx="11" ry="13" transform="rotate(-15 44 16)"/>
+                        <line class="neck-line" x1="40" y1="27" x2="40" y2="40" stroke="currentColor"/>
+                        <rect class="body" x="25" y="40" width="30" height="18" rx="4"/>
+                        <path class="arrow" d="M40,14 Q30,24 22,28" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)"/>
+                    </svg>
+                </button>
+
+                <button class="neck-card" onclick="selectNeck(3,'Mentón al pecho',this)" aria-label="Ejercicio 3: Mentón al pecho. Flexión de mentón al pecho 20 segundos y extensión sutil hacia atrás.">
                     <span class="neck-card-num">Ejercicio 03</span>
-                    <span class="neck-card-icon">⬇️</span>
                     <h4>Mentón al pecho</h4>
-                    <p>Flexión de mentón al pecho 20s y extensión sutil hacia atrás.</p>
-                </div>
-                <div class="neck-card" onclick="selectNeck(4,'Rotación lenta',this)">
+                    <p>Flexione el mentón al pecho por 20 seg. y extienda sutilmente hacia atrás.</p>
+                    <svg class="neck-diagram" viewBox="0 0 80 64" aria-hidden="true">
+                        <ellipse class="head" cx="40" cy="18" rx="11" ry="12" transform="rotate(20 40 18)"/>
+                        <line class="neck-line" x1="40" y1="28" x2="40" y2="42" stroke="currentColor"/>
+                        <rect class="body" x="25" y="42" width="30" height="16" rx="4"/>
+                        <path class="arrow" d="M40,12 Q40,28 40,34" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)"/>
+                    </svg>
+                </button>
+
+                <button class="neck-card" onclick="selectNeck(4,'Rotación lenta',this)" aria-label="Ejercicio 4: Rotación lenta. Rotación controlada de hombro a hombro con mentón abajo. 4 veces.">
                     <span class="neck-card-num">Ejercicio 04</span>
-                    <span class="neck-card-icon">🔁</span>
                     <h4>Rotación lenta</h4>
                     <p>Rotación controlada de hombro a hombro con mentón abajo. 4 veces.</p>
-                </div>
-                <div class="neck-card" onclick="selectNeck(5,'Presión manual',this)">
+                    <svg class="neck-diagram" viewBox="0 0 80 64" aria-hidden="true">
+                        <ellipse class="head" cx="40" cy="14" rx="11" ry="13"/>
+                        <line class="neck-line" x1="40" y1="27" x2="40" y2="40" stroke="currentColor"/>
+                        <rect class="body" x="25" y="40" width="30" height="18" rx="4"/>
+                        <path class="arrow" d="M28,14 Q40,8 52,14" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)"/>
+                        <path d="M52,14 Q40,20 28,14" stroke="#f2eb0b" fill="none" stroke-width="1.5" stroke-dasharray="3,2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
+                <button class="neck-card" onclick="selectNeck(5,'Presión manual',this)" aria-label="Ejercicio 5: Presión manual. Presión sutil asistida con las manos en la nuca hacia abajo. 20 segundos.">
                     <span class="neck-card-num">Ejercicio 05</span>
-                    <span class="neck-card-icon">🤲</span>
                     <h4>Presión manual</h4>
-                    <p>Presión sutil asistida con las manos en la nuca hacia abajo. 20s.</p>
-                </div>
-                <div class="neck-card" onclick="selectNeck(6,'Estiramiento asistido',this)">
+                    <p>Presión sutil asistida con las manos en la nuca hacia abajo. 20 seg.</p>
+                    <svg class="neck-diagram" viewBox="0 0 80 64" aria-hidden="true">
+                        <ellipse class="head" cx="40" cy="18" rx="11" ry="12" transform="rotate(15 40 18)"/>
+                        <line class="neck-line" x1="40" y1="28" x2="40" y2="42" stroke="currentColor"/>
+                        <rect class="body" x="25" y="42" width="30" height="16" rx="4"/>
+                        <path d="M30,8 Q38,4 48,8" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round"/>
+                        <path class="arrow" d="M40,4 L40,12" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)"/>
+                    </svg>
+                </button>
+
+                <button class="neck-card" onclick="selectNeck(6,'Estiramiento asistido',this)" aria-label="Ejercicio 6: Estiramiento asistido. Elongación lateral del cuello asistida con la mano. 20 segundos.">
                     <span class="neck-card-num">Ejercicio 06</span>
-                    <span class="neck-card-icon">🙆</span>
                     <h4>Estiramiento asistido</h4>
-                    <p>Elongación lateral del cuello asistida con la mano. 20s.</p>
-                </div>
+                    <p>Elongación lateral del cuello asistida con la mano. 20 seg.</p>
+                    <svg class="neck-diagram" viewBox="0 0 80 64" aria-hidden="true">
+                        <ellipse class="head" cx="44" cy="16" rx="11" ry="13" transform="rotate(-20 44 16)"/>
+                        <line class="neck-line" x1="40" y1="27" x2="40" y2="40" stroke="currentColor"/>
+                        <rect class="body" x="25" y="40" width="30" height="18" rx="4"/>
+                        <path class="arrow" d="M52,10 Q62,18 58,26" stroke="#f2eb0b" fill="none" stroke-width="2" stroke-linecap="round" marker-end="url(#arrowhead)"/>
+                        <circle cx="58" cy="26" r="4" fill="none" stroke="#f2eb0b" stroke-width="1.5" opacity="0.6"/>
+                    </svg>
+                </button>
+
             </div>
         </div>
     </section>
 
     <!-- ─── SECCIÓN 5: EJERCICIOS HOMBROS ─── -->
-    <section id="hombros" class="content-block">
+    <section id="hombros" class="content-block" aria-labelledby="hombros-title">
         <div class="section-header">
-            <div class="section-icon">💪</div>
+            <div class="section-icon" aria-hidden="true">💪</div>
             <div class="section-header-text">
-                <h2>Ejercicios para Hombros</h2>
-                <p>Libera la tensión acumulada en hombros y parte superior del cuerpo. Sostén cada posición el tiempo indicado.</p>
+                <h2 id="hombros-title">Ejercicios para Hombros</h2>
+                <p>Libere la tensión acumulada en hombros y parte superior del cuerpo. Use el contador o el temporizador para cada ejercicio.</p>
             </div>
         </div>
 
         <ul class="exercise-list-items">
             <li>
-                <span class="ex-num">1</span>
+                <span class="ex-num" aria-hidden="true">1</span>
                 <div class="ex-content">
                     <strong>🔄 Círculos con los hombros</strong>
-                    <p>Con la espalda derecha, realiza círculos con tus hombros: <strong>10 hacia adelante</strong> y <strong>10 hacia atrás</strong>. Movimiento lento y controlado.</p>
+                    <p>Con la espalda derecha, realice círculos con los hombros: <strong>10 hacia adelante</strong> y <strong>10 hacia atrás</strong>. Movimiento lento y controlado.</p>
+                    <div class="rep-counter" data-target="20">
+                        <button class="rep-btn" onclick="countRep(this)" aria-label="Contar círculo"><span class="rep-count">0</span><span class="rep-label">&nbsp;/ 20 círculos</span></button>
+                        <button class="rep-reset-btn" onclick="resetRep(this)" title="Reiniciar" aria-label="Reiniciar contador">↺</button>
+                    </div>
                 </div>
             </li>
             <li>
-                <span class="ex-num">2</span>
+                <span class="ex-num" aria-hidden="true">2</span>
                 <div class="ex-content">
                     <strong>🦾 Cruce de brazo sobre el pecho</strong>
-                    <p>Lleva tu brazo por encima de tu cuerpo y empuja con la mano contraria el codo. Sostén esta posición durante <strong>20 segundos</strong>. Repite con el otro brazo.</p>
+                    <p>Lleve su brazo por encima del cuerpo y empuje con la mano contraria el codo. Sostenga esta posición durante <strong>20 segundos</strong>. Repita con el otro brazo.</p>
+                    <div class="mini-timer" data-duration="20" data-id="h2">
+                        <span class="mini-timer-display">20</span>
+                        <div class="mini-timer-bar-wrap"><div class="mini-timer-bar"></div></div>
+                        <button class="mini-timer-btn" onclick="startMiniTimer(this)">⏱ Iniciar</button>
+                        <button class="rep-reset-btn" onclick="resetMiniTimer(this)" title="Reiniciar" aria-label="Reiniciar temporizador">↺</button>
+                    </div>
                 </div>
             </li>
             <li>
-                <span class="ex-num">3</span>
+                <span class="ex-num" aria-hidden="true">3</span>
                 <div class="ex-content">
                     <strong>🙆 Tracción de muñeca por detrás</strong>
-                    <p>Toma por atrás de tu cuerpo una de tus muñecas y con la mano contraria hala el brazo suavemente. Sostén durante <strong>20 segundos</strong>. Inclina la cabeza hacia el lado que halas la mano para mayor estiramiento.</p>
+                    <p>Tome por detrás del cuerpo una de sus muñecas y con la mano contraria hale el brazo suavemente. Sostenga durante <strong>20 segundos</strong>. Incline la cabeza hacia el lado que hala la mano para mayor estiramiento.</p>
+                    <div class="mini-timer" data-duration="20" data-id="h3">
+                        <span class="mini-timer-display">20</span>
+                        <div class="mini-timer-bar-wrap"><div class="mini-timer-bar"></div></div>
+                        <button class="mini-timer-btn" onclick="startMiniTimer(this)">⏱ Iniciar</button>
+                        <button class="rep-reset-btn" onclick="resetMiniTimer(this)" title="Reiniciar" aria-label="Reiniciar temporizador">↺</button>
+                    </div>
                 </div>
             </li>
             <li>
-                <span class="ex-num">4</span>
+                <span class="ex-num" aria-hidden="true">4</span>
                 <div class="ex-content">
                     <strong>🤚 Estiramiento de tríceps con asistencia</strong>
-                    <p>Lleva un brazo por detrás de la cabeza y con el otro empuja el codo hacia abajo hasta donde puedas. Mantén la posición <strong>20 segundos</strong>. Repite con el otro brazo.</p>
+                    <p>Lleve un brazo por detrás de la cabeza y con el otro empuje el codo hacia abajo hasta donde pueda. Mantenga la posición <strong>20 segundos</strong>. Repita con el otro brazo.</p>
+                    <div class="mini-timer" data-duration="20" data-id="h4">
+                        <span class="mini-timer-display">20</span>
+                        <div class="mini-timer-bar-wrap"><div class="mini-timer-bar"></div></div>
+                        <button class="mini-timer-btn" onclick="startMiniTimer(this)">⏱ Iniciar</button>
+                        <button class="rep-reset-btn" onclick="resetMiniTimer(this)" title="Reiniciar" aria-label="Reiniciar temporizador">↺</button>
+                    </div>
                 </div>
             </li>
             <li>
-                <span class="ex-num">5</span>
+                <span class="ex-num" aria-hidden="true">5</span>
                 <div class="ex-content">
                     <strong>🙏 Entrelazar manos por la espalda</strong>
-                    <p>Lleva un brazo por detrás de la cabeza y el otro crúzalo por detrás de la espalda, tratando de entrelazar las manos. Mantén <strong>20 segundos</strong>. Si no llegas, usa una toalla de apoyo.</p>
+                    <p>Lleve un brazo por detrás de la cabeza y el otro crúcelo por detrás de la espalda, tratando de entrelazar las manos. Mantenga <strong>20 segundos</strong>. Si no lo logra, use una toalla de apoyo.</p>
+                    <div class="mini-timer" data-duration="20" data-id="h5">
+                        <span class="mini-timer-display">20</span>
+                        <div class="mini-timer-bar-wrap"><div class="mini-timer-bar"></div></div>
+                        <button class="mini-timer-btn" onclick="startMiniTimer(this)">⏱ Iniciar</button>
+                        <button class="rep-reset-btn" onclick="resetMiniTimer(this)" title="Reiniciar" aria-label="Reiniciar temporizador">↺</button>
+                    </div>
                 </div>
             </li>
         </ul>
     </section>
 
     <!-- ─── SECCIÓN 6: CUIDADOS ─── -->
-    <section id="cuidados" class="content-block">
+    <section id="cuidados" class="content-block" aria-labelledby="cuidados-title">
         <div class="section-header">
-            <div class="section-icon">💊</div>
+            <div class="section-icon" aria-hidden="true">💊</div>
             <div class="section-header-text">
-                <h2>Ten en cuenta: Disfonía y Afonía</h2>
-                <p>Cuando se presente disfonía o afonía ocasional, puedes recurrir a estas opciones naturales.</p>
+                <h2 id="cuidados-title">Tenga en cuenta: Disfonía y Afonía</h2>
+                <p>Cuando se presente disfonía o afonía ocasional, puede recurrir a estas opciones naturales como apoyo.</p>
             </div>
         </div>
 
         <div class="remedies-grid">
             <div class="remedy-card">
-                <span class="remedy-icon">🍯</span>
+                <span class="remedy-icon" aria-hidden="true">🍯</span>
                 <h4>Uso del propóleo</h4>
-                <p>Sustancia elaborada con miel de abejas. Actúa como antiséptico, antiviral y antiinflamatorio. Protege las cuerdas vocales.</p>
+                <p>Sustancia elaborada con miel de abejas. Actúa como antiséptico, antiviral y antiinflamatorio. Protege las cuerdas vocales y reduce la irritación.</p>
             </div>
             <div class="remedy-card">
-                <span class="remedy-icon">🌼</span>
+                <span class="remedy-icon" aria-hidden="true">🌼</span>
                 <h4>Infusión de manzanilla o jengibre</h4>
                 <p>Por sus propiedades antiinflamatorias y antisépticas, controlan la inflamación de las cuerdas vocales. Tomar 3 veces al día.</p>
             </div>
             <div class="remedy-card">
-                <span class="remedy-icon">🍋</span>
+                <span class="remedy-icon" aria-hidden="true">🍋</span>
                 <h4>Zumo de limón con miel</h4>
                 <p>Propiedades antisépticas y antibacteriales. Tomar tres cucharadas al día calientes para aliviar la irritación de la garganta.</p>
             </div>
         </div>
 
-        <div class="alert-box">
-            <span class="alert-icon">⚠️</span>
+        <div class="alert-box" role="alert">
+            <span class="alert-icon" aria-hidden="true">⚠️</span>
             <div>
-                <h4>Aviso Médico Importante</h4>
+                <h4>Aviso médico importante</h4>
                 <p>Si los síntomas asociados a patología vocal son <strong>repetitivos o perduran por más de una semana</strong>, consulte inmediatamente al especialista <strong>Otorrinolaringólogo</strong>. No se automedique.</p>
             </div>
         </div>
     </section>
 
 </main>
+
+<!-- ════════════ CLOSING BLOCK ════════════ -->
+<section class="closing-block" aria-labelledby="closing-title">
+    <div class="closing-inner">
+        <span class="closing-tag">💡 Recuerde</span>
+        <h2 id="closing-title">La voz también<br>necesita <span>cuidado</span></h2>
+        <div class="closing-divider"></div>
+        <p>La voz es una de las principales herramientas para la enseñanza y la comunicación. Su cuidado diario contribuye al bienestar, al desempeño laboral y a una experiencia académica de mayor calidad para toda la comunidad universitaria.</p>
+        <div class="closing-logo">
+            <img class="logo-uniandes" src="imagenes/logouniandesblanco.png" alt="Universidad de los Andes">
+            <img src="imagenes/jornada medica-02 - copia.png" alt="Gerencia Médica">
+        </div>
+    </div>
+</section>
 
 <!-- ════════════ FOOTER ════════════ -->
 <footer>
@@ -1172,6 +1722,35 @@
 </footer>
 
 <script>
+    /* ─── SCROLL PROGRESS ─── */
+    const progressBar = document.getElementById('scroll-progress');
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docHeight > 0 ? Math.round((scrollTop / docHeight) * 100) : 0;
+        progressBar.style.width = pct + '%';
+        progressBar.setAttribute('aria-valuenow', pct);
+    }, { passive: true });
+
+    /* ─── SCROLL SPY ─── */
+    const sectionIds = ['introduccion','recomendaciones','indicaciones','ejercicios','cuello','hombros','cuidados'];
+    const navLinks = document.querySelectorAll('.section-nav a[data-section]');
+
+    const spyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                navLinks.forEach(a => {
+                    a.classList.toggle('active', a.dataset.section === e.target.id);
+                });
+            }
+        });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+
+    sectionIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) spyObserver.observe(el);
+    });
+
     /* ─── ACCORDION ─── */
     function toggleAccordion(btn) {
         const body = btn.nextElementSibling;
@@ -1180,12 +1759,14 @@
         // Cierra todos
         document.querySelectorAll('.accordion-btn').forEach(b => {
             b.classList.remove('open');
+            b.setAttribute('aria-expanded', 'false');
             b.nextElementSibling.classList.remove('open');
         });
 
         // Abre si estaba cerrado
         if (!isOpen) {
             btn.classList.add('open');
+            btn.setAttribute('aria-expanded', 'true');
             body.classList.add('open');
             body.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
@@ -1193,9 +1774,13 @@
 
     /* ─── EXERCISE TABS ─── */
     function switchTab(panel, btn) {
-        document.querySelectorAll('.ex-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.ex-tab').forEach(t => {
+            t.classList.remove('active');
+            t.setAttribute('aria-selected', 'false');
+        });
         document.querySelectorAll('.ex-panel').forEach(p => p.classList.remove('active'));
         btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
         document.getElementById('panel-' + panel).classList.add('active');
     }
 
@@ -1287,17 +1872,114 @@
         } catch(e) {}
     }
 
+    /* ─── REP COUNTER ─── */
+    function countRep(btn) {
+        if (btn.classList.contains('done')) return;
+        const counter = btn.closest('.rep-counter');
+        const target = parseInt(counter.dataset.target);
+        const countEl = btn.querySelector('.rep-count');
+        const dots = counter.querySelectorAll('.rep-dot');
+        let current = parseInt(countEl.textContent) || 0;
+        if (current >= target) return;
+        current++;
+        countEl.textContent = current;
+        if (dots.length > 0 && dots[current - 1]) {
+            dots[current - 1].classList.add('filled');
+        }
+        if (current >= target) {
+            btn.classList.add('done');
+            dots.forEach(d => { d.classList.remove('filled'); d.classList.add('all-done'); });
+            beep();
+        }
+    }
+
+    function resetRep(resetBtn) {
+        const counter = resetBtn.closest('.rep-counter');
+        const btn = counter.querySelector('.rep-btn');
+        const countEl = btn.querySelector('.rep-count');
+        const dots = counter.querySelectorAll('.rep-dot');
+        countEl.textContent = '0';
+        btn.classList.remove('done');
+        dots.forEach(d => d.classList.remove('filled', 'all-done'));
+    }
+
+    /* ─── MINI TIMER (HOMBROS) ─── */
+    const miniTimerState = {};
+
+    function startMiniTimer(btn) {
+        const mini = btn.closest('.mini-timer');
+        const id = mini.dataset.id;
+        const duration = parseInt(mini.dataset.duration);
+        const display = mini.querySelector('.mini-timer-display');
+        const bar = mini.querySelector('.mini-timer-bar');
+
+        // Pause if running
+        if (miniTimerState[id] && miniTimerState[id].running) {
+            clearInterval(miniTimerState[id].interval);
+            miniTimerState[id].running = false;
+            btn.textContent = 'Continuar';
+            btn.className = 'mini-timer-btn';
+            return;
+        }
+
+        // Get remaining time
+        let timeLeft = (miniTimerState[id] && miniTimerState[id].timeLeft > 0)
+            ? miniTimerState[id].timeLeft
+            : duration;
+        if (isNaN(timeLeft) || timeLeft <= 0) timeLeft = duration;
+
+        btn.textContent = 'Pausar';
+        btn.className = 'mini-timer-btn running';
+        if (!miniTimerState[id]) miniTimerState[id] = {};
+        miniTimerState[id].running = true;
+        miniTimerState[id].timeLeft = timeLeft;
+
+        const intv = setInterval(() => {
+            timeLeft--;
+            miniTimerState[id].timeLeft = timeLeft;
+            display.textContent = timeLeft > 0 ? timeLeft : '✓';
+            bar.style.width = Math.max(0, (timeLeft / duration) * 100) + '%';
+            if (timeLeft <= 0) {
+                clearInterval(intv);
+                miniTimerState[id] = { running: false, timeLeft: 0 };
+                bar.classList.add('done');
+                btn.textContent = '¡Listo!';
+                btn.className = 'mini-timer-btn done';
+                beep();
+            }
+        }, 1000);
+        miniTimerState[id].interval = intv;
+    }
+
+    function resetMiniTimer(resetBtn) {
+        const mini = resetBtn.closest('.mini-timer');
+        const id = mini.dataset.id;
+        const duration = parseInt(mini.dataset.duration);
+        const display = mini.querySelector('.mini-timer-display');
+        const bar = mini.querySelector('.mini-timer-bar');
+        const btn = mini.querySelector('.mini-timer-btn');
+        if (miniTimerState[id]) {
+            clearInterval(miniTimerState[id].interval);
+            miniTimerState[id] = null;
+        }
+        display.textContent = duration;
+        bar.style.width = '100%';
+        bar.classList.remove('done');
+        btn.textContent = '⏱ Iniciar';
+        btn.className = 'mini-timer-btn';
+    }
+
     /* ─── SCROLL REVEAL ─── */
-    const observer = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(e => {
             if (e.isIntersecting) {
                 e.target.classList.add('visible');
-                observer.unobserve(e.target);
+                revealObserver.unobserve(e.target);
             }
         });
     }, { threshold: 0.1 });
 
-    document.querySelectorAll('.content-block').forEach(el => observer.observe(el));
+    document.querySelectorAll('.content-block').forEach(el => revealObserver.observe(el));
 </script>
 </body>
 </html>
